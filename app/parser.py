@@ -17,8 +17,10 @@ def parse_pdf(filepath: str, version: str) -> List[Dict[str, Any]]:
     nodes = []
     current_node = None
 
-    # Heading regex: e.g., "1 Introduction", "2.1 Warnings", "3.2.4 Error Codes"
-    heading_pattern = re.compile(r"^(\d+(?:\.\d+)*)\s+(.+)$")
+    # Heading regex: matches "1. Device Overview" or "2.1 Intended Use"
+    # Requires the title to start with an uppercase letter to avoid matching
+    # numbered list items in body text (e.g., "1. Normal: systolic < 120")
+    heading_pattern = re.compile(r"^(\d+(?:\.\d+)*)\.?\s+([A-Z].+)$")
 
     for line in lines:
         line = line.strip()
